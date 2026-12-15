@@ -57,6 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const description = escapeHtml(restaurant.description);
     const meals = Array.isArray(restaurant.meals) ? restaurant.meals : [];
     const rating = Number(restaurant.rating) || 0;
+    const mealsLabel = meals.length === 1 ? "وجبة واحدة" : `${meals.length} وجبات`;
 
     return `
       <article class="restaurant-card">
@@ -74,19 +75,19 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <div class="card-footer">
             <span class="card-status"><span></span> مطعم معتمد</span>
-            <span class="card-count">${meals.length} وجبات</span>
+            <span class="card-count">${mealsLabel}</span>
           </div>
         </div>
       </article>`;
   };
 
   const emptyTemplate = () => {
-    const place = activeState ? `في ولاية ${escapeHtml(activeState)}` : "حاليًا";
-    const kind = activeCategory ? `لمطاعم ${escapeHtml(activeCategory)} ` : "";
+    const subject = activeCategory ? `مطاعم ${escapeHtml(activeCategory)}` : "مطاعم";
+    const place = activeState ? ` في ولاية ${escapeHtml(activeState)}` : " حاليًا";
     return `
       <div class="empty-state">
         <div class="empty-illustration">🍽️</div>
-        <b>ما لقينا ${kind}${place}</b>
+        <b>ما لقينا ${subject}${place}</b>
         <p>جرّب ولاية أو تصنيف ثاني، أو اضغط «عرض كل المطاعم» عشان تشوف كل الخيارات المتاحة.</p>
         <a href="#join" class="outline-action">انضم إلى لمّة <span>←</span></a>
       </div>`;
@@ -113,8 +114,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (resultsMessage) {
-      const label = count === 1 ? "مطعم واحد" : `${count} مطاعم`;
-      resultsMessage.textContent = `عرض ${label} · البيانات تجريبية ويمكن تحديثها من ملف data.js.`;
+      if (!count) {
+        resultsMessage.textContent = "ما في نتائج مطابقة حاليًا · جرّب ولاية أو تصنيفًا آخر.";
+      } else {
+        const label = count === 1 ? "مطعم واحد"
+          : count === 2 ? "مطعمين"
+          : count <= 10 ? `${count} مطاعم`
+          : `${count} مطعمًا`;
+        resultsMessage.textContent = `عرض ${label} · البيانات تجريبية ويمكن تحديثها من ملف data.js.`;
+      }
     }
 
     if (resetButton) resetButton.hidden = !(activeState || activeCategory);
