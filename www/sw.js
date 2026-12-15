@@ -1,13 +1,29 @@
 // LAMMA — service worker (offline shell for the web/PWA version)
-const CACHE_NAME = "lamma-v1";
+const CACHE_NAME = "lamma-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css",
+  "./data.js",
   "./script.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./images/hero.jpg",
+  "./images/restaurant-01.jpg",
+  "./images/restaurant-02.jpg",
+  "./images/restaurant-03.jpg",
+  "./images/restaurant-04.jpg",
+  "./images/restaurant-05.jpg",
+  "./images/restaurant-06.jpg",
+  "./images/restaurant-07.jpg",
+  "./images/restaurant-08.jpg",
+  "./images/restaurant-09.jpg",
+  "./images/restaurant-10.jpg",
+  "./images/restaurant-11.jpg",
+  "./images/restaurant-12.jpg",
+  "./images/restaurant-13.jpg"
 ];
 
 self.addEventListener("install", (event) => {

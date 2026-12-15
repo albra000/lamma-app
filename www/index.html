@@ -58,7 +58,7 @@
             <div class="search-label"><span class="pin">⌖</span><label for="state">ابدأ باختيار ولايتك</label></div>
             <div class="search-controls">
               <select id="state" aria-label="اختر الولاية">
-                <option value="">اختر الولاية</option>
+                <option value="">كل الولايات</option>
               </select>
               <button id="searchBtn" type="button">اكتشف المطاعم <span>←</span></button>
             </div>
@@ -67,7 +67,7 @@
         </div>
         <div class="hero-art">
           <div class="photo-frame">
-            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=88" alt="تشكيلة طعام شهية">
+            <img src="images/hero.jpg" alt="تشكيلة طعام شهية">
           </div>
           <div class="art-label label-top"><span class="label-icon">✦</span><span><b>كل الخيارات في مكان واحد</b><small>اكتشف وجبتك الجاية</small></span></div>
           <div class="art-label label-bottom"><span class="mini-mark">ل</span><span><b>لمّة تجمعنا</b><small>من كل أنحاء السودان</small></span></div>
@@ -91,20 +91,23 @@
         <a class="subtle-link" href="#restaurants">كل التصنيفات <span>←</span></a>
       </div>
       <div class="category-grid" id="categoryGrid">
-        <button class="category" data-category="وجبات"><span class="category-emoji">🍗</span><b>وجبات</b><small>أطباق متنوعة</small></button>
-        <button class="category" data-category="بيتزا"><span class="category-emoji">🍕</span><b>بيتزا</b><small>طازجة ولذيذة</small></button>
-        <button class="category" data-category="برجر"><span class="category-emoji">🍔</span><b>برجر</b><small>لكل الأذواق</small></button>
-        <button class="category" data-category="مشروبات"><span class="category-emoji">🥤</span><b>مشروبات</b><small>باردة وساخنة</small></button>
-        <button class="category" data-category="حلويات"><span class="category-emoji">🍰</span><b>حلويات</b><small>حاجة حلوة</small></button>
-        <button class="category" data-category="مخبوزات"><span class="category-emoji">🥐</span><b>مخبوزات</b><small>طازجة يومياً</small></button>
+        <button class="category" data-category="وجبات" aria-pressed="false"><span class="category-emoji">🍗</span><b>وجبات</b><small>أطباق متنوعة</small></button>
+        <button class="category" data-category="بيتزا" aria-pressed="false"><span class="category-emoji">🍕</span><b>بيتزا</b><small>طازجة ولذيذة</small></button>
+        <button class="category" data-category="برجر" aria-pressed="false"><span class="category-emoji">🍔</span><b>برجر</b><small>لكل الأذواق</small></button>
+        <button class="category" data-category="مشروبات" aria-pressed="false"><span class="category-emoji">🥤</span><b>مشروبات</b><small>باردة وساخنة</small></button>
+        <button class="category" data-category="حلويات" aria-pressed="false"><span class="category-emoji">🍰</span><b>حلويات</b><small>حاجة حلوة</small></button>
+        <button class="category" data-category="مخبوزات" aria-pressed="false"><span class="category-emoji">🥐</span><b>مخبوزات</b><small>طازجة يومياً</small></button>
       </div>
     </section>
 
     <section class="restaurants" id="restaurants">
       <div class="wrap">
         <div class="section-head restaurant-head">
-          <div><span class="kicker">اختيارات من حولك</span><h2>اكتشف المطاعم</h2><p id="restaurantSubtitle">اختار ولايتك عشان نعرض ليك المطاعم المتاحة</p></div>
-          <div class="availability"><span></span> المطاعم المعتمدة</div>
+          <div><span class="kicker">اختيارات من حولك</span><h2>اكتشف المطاعم</h2><p id="restaurantSubtitle">مطاعم من مختلف ولايات السودان — اختر ولايتك أو تصنيفك</p></div>
+          <div class="restaurant-tools">
+            <div class="availability"><span></span> المطاعم المعتمدة</div>
+            <button type="button" class="reset-filters" id="resetFilters" hidden>عرض كل المطاعم</button>
+          </div>
         </div>
         <div class="restaurant-grid" id="restaurantList">
           <div class="empty-state">
@@ -114,7 +117,7 @@
             <a href="#join" class="outline-action">انضم إلى لمّة <span>←</span></a>
           </div>
         </div>
-        <p class="section-footnote" id="resultsMessage">سيتم عرض المطاعم المعتمدة هنا بعد ربط الموقع بقاعدة البيانات.</p>
+        <p class="section-footnote" id="resultsMessage">بيانات المطاعم تجريبية لأغراض العرض، ويمكن تحديثها بسهولة من ملف data.js.</p>
       </div>
     </section>
 
@@ -147,6 +150,7 @@
     </div>
     <div class="wrap footer-bottom"><span>© 2026 لمّة LAMMA</span><span>جميع الحقوق محفوظة</span></div>
   </footer>
+  <script src="data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
