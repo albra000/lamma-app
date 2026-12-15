@@ -1,0 +1,9 @@
+{
+  "name": "lamma-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "لمّة (LAMMA) — موقع لاكتشاف مطاعم السودان ووجباتك المفضلة في مكان واحد.",
+  "scripts": {
+    "serve": "node scripts/serve.mjs"
+  }
+}
