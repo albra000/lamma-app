@@ -78,7 +78,7 @@ export function LoginForm({ next = "" }: { next?: string }) {
         </button>
       </form>
 
-      <div className="mt-6 rounded-2xl border border-dashed border-brand/30 bg-brand-soft/50 p-4">
+      <div className="mt-6 rounded-[24px] border border-brand/15 bg-[linear-gradient(135deg,#fff4f0_0%,#fffaf1_100%)] p-4">
         <p className="text-xs font-extrabold text-ink">حسابات تجريبية للتجربة السريعة</p>
         <p className="mt-1 text-[11px] leading-5 text-muted">
           اضغط على أي حساب لتعبئة البيانات تلقائيًا — كلمة المرور للجميع: <b dir="ltr">Lamma@2026</b>
@@ -92,7 +92,7 @@ export function LoginForm({ next = "" }: { next?: string }) {
                 setEmail(item.email);
                 setPassword("Lamma@2026");
               }}
-              className="rounded-xl border border-line bg-white px-2.5 py-2 text-start text-[11px] font-bold text-ink transition hover:border-brand hover:text-brand"
+              className="rounded-2xl border border-white bg-white/85 px-3 py-2.5 text-start text-[11px] font-bold text-ink shadow-[0_10px_24px_-18px_rgba(40,22,14,0.5)] transition hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand"
             >
               <span className="block text-sm">{item.icon} {item.label}</span>
               <span className="block truncate text-[10px] font-medium text-muted" dir="ltr">{item.email}</span>
@@ -129,8 +129,8 @@ export function RegisterForm({ next = "", defaultRole = "customer" }: { next?: s
             <button
               type="button"
               onClick={() => setRole("customer")}
-              className={`rounded-2xl border p-3 text-start transition ${
-                role === "customer" ? "border-brand bg-brand-soft shadow-[0_0_0_2px_rgba(150,38,50,0.08)]" : "border-line bg-white hover:border-brand/40"
+              className={`rounded-[20px] border p-3.5 text-start transition ${
+                role === "customer" ? "border-brand bg-brand-soft shadow-[0_0_0_3px_rgba(225,53,43,0.08)]" : "border-line bg-cream/40 hover:border-brand/40 hover:bg-white"
               }`}
               aria-pressed={role === "customer"}
             >
@@ -141,8 +141,8 @@ export function RegisterForm({ next = "", defaultRole = "customer" }: { next?: s
             <button
               type="button"
               onClick={() => setRole("owner")}
-              className={`rounded-2xl border p-3 text-start transition ${
-                role === "owner" ? "border-brand bg-brand-soft shadow-[0_0_0_2px_rgba(150,38,50,0.08)]" : "border-line bg-white hover:border-brand/40"
+              className={`rounded-[20px] border p-3.5 text-start transition ${
+                role === "owner" ? "border-brand bg-brand-soft shadow-[0_0_0_3px_rgba(225,53,43,0.08)]" : "border-line bg-cream/40 hover:border-brand/40 hover:bg-white"
               }`}
               aria-pressed={role === "owner"}
             >

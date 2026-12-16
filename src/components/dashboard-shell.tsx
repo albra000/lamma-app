@@ -75,7 +75,7 @@ export function DashboardShell({
   }
 
   const nav = (
-    <nav className="space-y-1" aria-label={`قائمة ${title}`}>
+    <nav className="space-y-1.5" aria-label={`قائمة ${title}`}>
       {items.map((item) => {
         const active = isActive(item);
         return (
@@ -84,10 +84,10 @@ export function DashboardShell({
             href={item.href}
             onClick={() => setOpen(false)}
             aria-current={active ? "page" : undefined}
-            className={`flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-sm font-bold transition ${
+            className={`flex items-center justify-between gap-2 rounded-2xl px-4 py-2.5 text-sm font-extrabold transition ${
               active
-                ? "bg-brand text-white shadow-[0_8px_18px_rgba(150,38,50,0.2)]"
-                : "text-ink/80 hover:bg-cream hover:text-brand"
+                ? "bg-[linear-gradient(135deg,#f4633f_0%,#e1352b_48%,#a51e22_100%)] text-white shadow-glow"
+                : "text-ink/70 hover:bg-brand-soft hover:text-brand"
             }`}
           >
             <span className="inline-flex items-center gap-2.5">
@@ -97,7 +97,7 @@ export function DashboardShell({
             {item.badge && item.badge > 0 ? (
               <span
                 className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-[10px] font-extrabold ${
-                  active ? "bg-white/20 text-white" : "bg-gold/25 text-brand"
+                  active ? "bg-white/25 text-white" : "bg-gold/25 text-[#8a5a05]"
                 }`}
               >
                 {item.badge}
@@ -111,7 +111,7 @@ export function DashboardShell({
         <Link
           href="/owner/places/new"
           onClick={() => setOpen(false)}
-          className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-dashed border-brand/40 px-3.5 py-2.5 text-sm font-extrabold text-brand transition hover:bg-brand-soft"
+          className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-brand/35 bg-brand-soft/60 px-3.5 py-3 text-sm font-extrabold text-brand transition hover:border-brand/70 hover:bg-brand-soft"
         >
           <Plus className="h-4 w-4" /> أضف مكانًا جديدًا
         </Link>
@@ -119,7 +119,7 @@ export function DashboardShell({
         <Link
           href="/owner"
           onClick={() => setOpen(false)}
-          className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-dashed border-brand/40 px-3.5 py-2.5 text-sm font-extrabold text-brand transition hover:bg-brand-soft"
+          className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-brand/35 bg-brand-soft/60 px-3.5 py-3 text-sm font-extrabold text-brand transition hover:border-brand/70 hover:bg-brand-soft"
         >
           <Store className="h-4 w-4" /> إدارة الأماكن كمالك
         </Link>
@@ -127,58 +127,71 @@ export function DashboardShell({
     </nav>
   );
 
-  return (
-    <div className="min-h-screen bg-cream">
-      {/* Top bar */}
-      <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
-        <div className="wrap flex h-16 items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-ink transition hover:bg-cream lg:hidden"
-              aria-label="فتح قائمة اللوحة"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <Logo size="sm" href={homeHref} />
-            <span className="hidden items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-extrabold text-brand sm:inline-flex">
-              {area === "admin" ? <ShieldCheck className="h-3.5 w-3.5" /> : <Store className="h-3.5 w-3.5" />}
-              {title}
-            </span>
-          </div>
+  const profile = (
+    <div className="relative overflow-hidden rounded-[22px] bg-ink p-4 text-white hero-mesh">
+      <div className="relative flex items-center gap-3">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 font-heading text-base font-extrabold text-white backdrop-blur">
+          {user.name.trim().slice(0, 1) || "ل"}
+        </span>
+        <div className="min-w-0">
+          <b className="block truncate text-sm font-extrabold text-white">{user.name}</b>
+          <small className="block truncate text-[11px] text-white/55" dir="ltr">{user.email}</small>
+        </div>
+      </div>
+    </div>
+  );
 
-          <div className="flex items-center gap-1.5">
-            <Link href="/" className="btn btn-ghost btn-sm h-9 px-2.5" title="العودة للموقع">
-              <ExternalLink className="h-4 w-4" />
-              <span className="hidden sm:inline">الموقع</span>
-            </Link>
-            <Link href="/account" className="btn btn-ghost btn-sm h-9 px-2.5" title={user.email}>
-              <UserRound className="h-4 w-4" />
-              <span className="hidden max-w-28 truncate sm:inline">{user.name.split(" ")[0]}</span>
-            </Link>
-            <form action={logoutAction}>
-              <button type="submit" className="btn btn-outline btn-sm h-9 px-2.5" title="تسجيل الخروج">
-                <LogOut className="h-4 w-4" />
-                <span className="hidden sm:inline">خروج</span>
+  return (
+    <div className="min-h-screen">
+      {/* Top bar */}
+      <header className="sticky top-0 z-40 py-3">
+        <div className="wrap">
+          <div className="flex h-16 items-center justify-between gap-3 rounded-[22px] border border-white/70 bg-white/85 px-3 shadow-[0_18px_45px_-24px_rgba(40,22,14,0.35)] backdrop-blur-xl md:px-4">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition hover:bg-brand-soft lg:hidden"
+                aria-label="فتح قائمة اللوحة"
+              >
+                <Menu className="h-5 w-5" />
               </button>
-            </form>
+              <Logo size="sm" href={homeHref} />
+              <span
+                className={`hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-extrabold sm:inline-flex ${
+                  area === "admin" ? "bg-ink text-gold" : "bg-brand-soft text-brand"
+                }`}
+              >
+                {area === "admin" ? <ShieldCheck className="h-3.5 w-3.5" /> : <Store className="h-3.5 w-3.5" />}
+                {title}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1">
+              <Link href="/" className="btn btn-ghost btn-sm h-9 px-3" title="العودة للموقع">
+                <ExternalLink className="h-4 w-4" />
+                <span className="hidden sm:inline">الموقع</span>
+              </Link>
+              <Link href="/account" className="btn btn-ghost btn-sm h-9 px-3" title={user.email}>
+                <UserRound className="h-4 w-4" />
+                <span className="hidden max-w-28 truncate sm:inline">{user.name.split(" ")[0]}</span>
+              </Link>
+              <form action={logoutAction}>
+                <button type="submit" className="btn btn-outline btn-sm h-9 px-3" title="تسجيل الخروج">
+                  <LogOut className="h-4 w-4" />
+                  <span className="hidden sm:inline">خروج</span>
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </header>
 
-      <div className="wrap grid items-start gap-6 py-6 lg:grid-cols-12">
+      <div className="wrap grid items-start gap-6 py-4 lg:grid-cols-12 lg:py-6">
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="card p-4 lg:sticky lg:top-24">
-            <div className="mb-4 flex items-center gap-3 border-b border-line pb-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand font-heading text-base font-extrabold text-white">
-                {user.name.trim().slice(0, 1) || "ل"}
-              </span>
-              <div className="min-w-0">
-                <b className="block truncate text-sm font-extrabold text-ink">{user.name}</b>
-                <small className="block truncate text-[11px] text-muted" dir="ltr">{user.email}</small>
-              </div>
-            </div>
+          <div className="card rounded-[28px] p-4 lg:sticky lg:top-28">
+            {profile}
+            <p className="mb-2 mt-5 px-2 text-[10px] font-extrabold tracking-wider text-muted">القائمة الرئيسية</p>
             {nav}
           </div>
         </aside>
@@ -191,28 +204,24 @@ export function DashboardShell({
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={title}>
           <button
             type="button"
-            className="absolute inset-0 bg-ink/45 backdrop-blur-sm"
+            className="absolute inset-0 bg-ink/50 backdrop-blur-sm"
             onClick={() => setOpen(false)}
             aria-label="إغلاق القائمة"
           />
-          <aside className="absolute inset-y-0 start-0 flex w-[84%] max-w-xs flex-col overflow-y-auto bg-cream p-5 shadow-2xl">
+          <aside className="absolute inset-y-0 start-0 flex w-[86%] max-w-xs flex-col overflow-y-auto rounded-e-[30px] bg-paper p-5 shadow-2xl">
             <div className="mb-5 flex items-center justify-between">
               <span className="font-heading text-lg font-extrabold text-ink">{title}</span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white text-ink"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-cream text-ink transition hover:bg-brand-soft"
                 aria-label="إغلاق"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
-            {nav}
-            <div className="mt-auto border-t border-line pt-4">
-              <p className="text-[11px] text-muted">
-                مسجّل الدخول: <b className="text-ink">{user.name}</b>
-              </p>
-            </div>
+            {profile}
+            <div className="mt-5">{nav}</div>
           </aside>
         </div>
       ) : null}

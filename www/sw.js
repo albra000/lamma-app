@@ -1,5 +1,5 @@
 // LAMMA — service worker (offline shell for the web/PWA version)
-const CACHE_NAME = "lamma-v5";
+const CACHE_NAME = "lamma-v6";
 const APP_SHELL = [
   "./",
   "./index.html",

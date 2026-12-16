@@ -195,65 +195,71 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
 
       {/* ===== Cover / header ===== */}
       <section className="relative">
-        <div className="relative h-52 w-full overflow-hidden bg-brand-soft sm:h-64 md:h-80">
+        <div className="relative h-60 w-full overflow-hidden bg-brand-soft sm:h-72 md:h-[400px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={cover} alt={`صورة ${place.name}`} className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/5" />
-          <div className="wrap absolute inset-x-0 bottom-4 text-white">
-            <nav aria-label="مسار التنقل" className="mb-2 text-[11px] font-bold text-white/85 md:text-xs">
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/45 to-ink/10" />
+          <div className="hero-grid-lines pointer-events-none absolute inset-0 opacity-50" />
+          <div className="wrap absolute inset-x-0 bottom-16 text-white md:bottom-20">
+            <nav aria-label="مسار التنقل" className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-white/15 bg-ink/35 px-3.5 py-1.5 text-[11px] font-bold text-white/80 backdrop-blur-md md:text-xs">
               <Link href="/" className="hover:text-gold">الرئيسية</Link>
-              <span className="mx-1.5">/</span>
+              <span className="text-white/30">/</span>
               <Link href="/places" className="hover:text-gold">الأماكن</Link>
-              <span className="mx-1.5">/</span>
+              <span className="text-white/30">/</span>
               <Link href={`/places?kind=${place.kind}`} className="hover:text-gold">
                 {place.kind === "cafe" ? "كافيهات" : "مطاعم"}
               </Link>
-              <span className="mx-1.5">/</span>
+              <span className="text-white/30">/</span>
               <span className="text-gold">{place.name}</span>
             </nav>
           </div>
         </div>
 
-        <div className="wrap relative -mt-10 md:-mt-14">
-          <div className="card p-5 md:p-7">
+        <div className="wrap relative -mt-14 md:-mt-16">
+          <div className="card rounded-[32px] p-5 shadow-lift md:p-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="min-w-0">
-                <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                  <span className="badge bg-ink text-white">{PLACE_KIND_LABELS[place.kind]}</span>
-                  <Link href={`/places?category=${place.category_slug}`} className="badge bg-cream text-brand hover:bg-brand-soft">
-                    {place.category_emoji} {place.category_name}
-                  </Link>
-                  {place.is_verified ? (
-                    <span className="badge bg-leaf/10 text-leaf-dark">
-                      <BadgeCheck className="h-3.5 w-3.5" /> موثّق من لمّة
+              <div className="flex min-w-0 items-start gap-4">
+                <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-[22px] bg-gradient-to-br from-brand-soft to-[#ffdccf] text-3xl shadow-inner sm:flex">
+                  {place.category_emoji}
+                </span>
+                <div className="min-w-0">
+                  <div className="mb-2.5 flex flex-wrap items-center gap-1.5">
+                    <span className="badge bg-ink text-white">{PLACE_KIND_LABELS[place.kind]}</span>
+                    <Link href={`/places?category=${place.category_slug}`} className="badge bg-brand-soft text-brand hover:bg-brand/10">
+                      {place.category_emoji} {place.category_name}
+                    </Link>
+                    {place.is_verified ? (
+                      <span className="badge bg-leaf/10 text-leaf-dark">
+                        <BadgeCheck className="h-3.5 w-3.5" /> موثّق من لمّة
+                      </span>
+                    ) : null}
+                    {place.is_featured ? (
+                      <span className="badge bg-gold/20 text-[#8a5a05]">
+                        <Sparkles className="h-3.5 w-3.5" /> مكان مميز
+                      </span>
+                    ) : null}
+                    <span
+                      className={`badge ${place.open_now ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}`}
+                    >
+                      <span className={`inline-block h-1.5 w-1.5 rounded-full ${place.open_now ? "bg-emerald-500" : "bg-rose-500"}`} />
+                      {place.open_now ? "مفتوح الآن" : place.is_temporarily_closed ? "مغلق مؤقتًا" : "مغلق حاليًا"}
                     </span>
-                  ) : null}
-                  {place.is_featured ? (
-                    <span className="badge bg-gold/25 text-brand">
-                      <Sparkles className="h-3.5 w-3.5" /> مكان مميز
+                  </div>
+
+                  <h1 className="font-heading text-[26px] font-extrabold leading-snug tracking-tight text-ink md:text-[40px]">{place.name}</h1>
+
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold text-muted md:text-sm">
+                    <Link href={`/places?state=${place.state_id}`} className="inline-flex items-center gap-1.5 hover:text-brand">
+                      <MapPin className="h-4 w-4 text-brand" /> {locationLabel}
+                    </Link>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Star className="h-4 w-4 text-gold" />
+                      <StarRating rating={place.avg_rating} count={place.reviews_count} />
                     </span>
-                  ) : null}
-                  <span
-                    className={`badge ${place.open_now ? "bg-emerald-50 text-emerald-800" : "bg-rose-50 text-rose-700"}`}
-                  >
-                    <span className={`inline-block h-1.5 w-1.5 rounded-full ${place.open_now ? "bg-emerald-500" : "bg-rose-500"}`} />
-                    {place.open_now ? "مفتوح الآن" : place.is_temporarily_closed ? "مغلق مؤقتًا" : "مغلق حاليًا"}
-                  </span>
-                </div>
-
-                <h1 className="font-heading text-2xl font-extrabold leading-snug text-ink md:text-4xl">{place.name}</h1>
-
-                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-bold text-muted md:text-sm">
-                  <Link href={`/places?state=${place.state_id}`} className="inline-flex items-center gap-1.5 hover:text-brand">
-                    <MapPin className="h-4 w-4 text-brand" /> {locationLabel}
-                  </Link>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Star className="h-4 w-4 text-gold" />
-                    <StarRating rating={place.avg_rating} count={place.reviews_count} />
-                  </span>
-                  <span>
-                    {PRICE_LEVEL_LABELS[place.price_level]} · {"₤".repeat(place.price_level)}
-                  </span>
+                    <span>
+                      {PRICE_LEVEL_LABELS[place.price_level]} · {"₤".repeat(place.price_level)}
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -267,9 +273,9 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
               </div>
             </div>
 
-            <p className="mt-4 max-w-4xl text-sm leading-8 text-ink/80 md:text-[15px]">{place.description}</p>
+            <p className="mt-5 max-w-4xl text-sm leading-8 text-ink/75 md:text-[15px]">{place.description}</p>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5">
               <a href="#menu" className="btn btn-primary">
                 <UtensilsCrossed className="h-4 w-4" /> تصفّح القائمة واطلب
               </a>
@@ -313,9 +319,10 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
                 {offers.map((offer) => (
                   <div
                     key={offer.id}
-                    className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-2xl bg-brand px-5 py-4 text-cream"
+                    className="relative flex flex-wrap items-center justify-between gap-3 overflow-hidden rounded-[26px] bg-[linear-gradient(120deg,#7d141d_0%,#c3262a_55%,#e1352b_100%)] px-5 py-5 text-white shadow-glow"
                   >
-                    <div className="pointer-events-none absolute -end-8 -top-8 h-28 w-28 rounded-full bg-gold/20 blur-xl" />
+                    <div className="hero-grid-lines pointer-events-none absolute inset-0 opacity-60" />
+                    <div className="pointer-events-none absolute -end-8 -top-8 h-32 w-32 rounded-full bg-gold/25 blur-2xl" />
                     <div className="relative">
                       <p className="inline-flex items-center gap-2 font-heading text-base font-extrabold text-white">
                         <Sparkles className="h-4 w-4 text-gold" /> {offer.title}

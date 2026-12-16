@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#8f202b">
-  <meta name="description" content="لمّة — اكتشف مطاعم السودان ووجباتك المفضلة في مكان واحد.">
+  <meta name="theme-color" content="#e1352b">
+  <meta name="description" content="لمّة — اكتشف مطاعم وكافيهات السودان في الـ18 ولاية، شوف القوائم والأسعار، واختار وجبتك في مكان واحد.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -23,87 +23,110 @@
   <div class="topline">
     <div class="wrap topline-inner">
       <span><i class="pulse"></i> لمّة — نقرّب ليك خيارات الأكل في السودان</span>
-      <span class="topline-note">منصة واحدة، خيارات أكتر</span>
+      <span class="topline-note">منصة واحدة، خيارات أكتر · 18 ولاية</span>
     </div>
   </div>
 
   <header class="header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#" aria-label="لمّة الرئيسية">
-        <span class="brand-symbol">ل</span>
-        <span class="brand-word">لمّة<small>LAMMA</small></span>
-      </a>
-      <button class="menu-btn" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="mainNav">
-        <a class="active" href="#">الرئيسية</a>
-        <a href="#categories">التصنيفات</a>
-        <a href="#restaurants">المطاعم</a>
-        <a href="#how">كيف تعمل لمّة؟</a>
-      </nav>
-      <a class="header-action" href="#join">انضم كمطعم <span>↖</span></a>
+    <div class="wrap">
+      <div class="header-inner">
+        <a class="brand" href="#" aria-label="لمّة الرئيسية">
+          <span class="brand-symbol">ل<i></i></span>
+          <span class="brand-word">لمّة<small>LAMMA</small></span>
+        </a>
+        <nav class="nav" id="mainNav">
+          <a class="active" href="#">الرئيسية</a>
+          <a href="#categories">التصنيفات</a>
+          <a href="#restaurants">المطاعم</a>
+          <a href="#how">كيف تعمل لمّة؟</a>
+        </nav>
+        <div class="header-tools">
+          <a class="header-action" href="#join">أضف مطعمك <span>↖</span></a>
+          <button class="menu-btn" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-mesh"></div>
+      <div class="hero-grid-lines"></div>
+      <div class="hero-glow glow-gold"></div>
+      <div class="hero-glow glow-red"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span></span> أهلاً بيك في لمّة</div>
-          <h1>اللمة أحلى<br>لما <em>تلقى البتحبو</em></h1>
-          <p class="hero-lead">اكتشف مطاعم السودان، قارن الخيارات، وشوف الوجبات والأسعار — كلّها في مكان واحد.</p>
+          <div class="eyebrow"><span>✦</span> أهلاً بيك في لمّة — بيت النكهات السودانية</div>
+          <h1>اللمّة أحلى<br>لما تلقى <em>البتحبو</em></h1>
+          <p class="hero-lead">اكتشف مطاعم وكافيهات السودان في الـ18 ولاية، شوف القوائم والأسعار، واختار وجبتك — كلّه في مكان واحد.</p>
           <div class="search-card">
-            <div class="search-label"><span class="pin">⌖</span><label for="state">ابدأ باختيار ولايتك</label></div>
-            <div class="search-controls">
-              <select id="state" aria-label="اختر الولاية">
-                <option value="">كل الولايات</option>
-              </select>
-              <button id="searchBtn" type="button">اكتشف المطاعم <span>←</span></button>
+            <div class="search-field">
+              <span class="search-ico">⌕</span>
+              <input id="searchInput" type="search" placeholder="مطعم، كافيه، عصيدة، بيتزا، قهوة..." aria-label="ابحث عن مطعم أو وجبة">
             </div>
+            <select id="state" aria-label="اختر الولاية">
+              <option value="">كل الولايات</option>
+            </select>
+            <button id="searchBtn" type="button">اكتشف الأماكن <span>←</span></button>
           </div>
-          <div class="hero-footnote"><span>✓</span> تصفح المطاعم والوجبات بدون إنشاء حساب</div>
+          <div class="hero-footnote">
+            <span><i class="check">✓</i> تصفّح بدون إنشاء حساب</span>
+            <span><i class="check gold">★</i> +41 مكان في 18 ولاية</span>
+          </div>
         </div>
         <div class="hero-art">
-          <div class="photo-frame">
-            <img src="images/hero.jpg" alt="تشكيلة طعام شهية">
+          <div class="photo-main">
+            <img src="images/hero.jpg" alt="تشكيلة طعام سوداني شهية">
+            <span class="photo-tag">✦ طعم اللمة الأصلي</span>
           </div>
-          <div class="art-label label-top"><span class="label-icon">✦</span><span><b>كل الخيارات في مكان واحد</b><small>اكتشف وجبتك الجاية</small></span></div>
-          <div class="art-label label-bottom"><span class="mini-mark">ل</span><span><b>لمّة تجمعنا</b><small>من كل أنحاء السودان</small></span></div>
-          <div class="art-seal">طعم<br>اللمة</div>
+          <div class="photo-second">
+            <img src="images/restaurant-03.jpg" alt="طبق سوداني شهي">
+          </div>
+          <div class="art-label label-top"><span class="label-icon gold">★</span><span><b>4.8</b><small>تقييمات حقيقية</small></span></div>
+          <div class="art-label label-bottom"><span class="label-icon green">◷</span><span><b>مفتوح الآن</b><small>أماكن كتيرة حواليك</small></span></div>
+          <div class="art-seal">18<br>ولاية</div>
         </div>
       </div>
-      <div class="hero-bottom wrap"><span>اكتشف</span><b>·</b><span>اختار</span><b>·</b><span>اطلب</span></div>
     </section>
 
-    <section class="benefits wrap" aria-label="مميزات لمّة">
-      <div class="benefit"><span class="benefit-icon">⌕</span><div><b>اكتشاف أسهل</b><small>ابحث حسب الولاية</small></div></div>
-      <div class="benefit-divider"></div>
-      <div class="benefit"><span class="benefit-icon">▤</span><div><b>تفاصيل واضحة</b><small>وجبات وصور وأسعار</small></div></div>
-      <div class="benefit-divider"></div>
-      <div class="benefit"><span class="benefit-icon">♡</span><div><b>خيارات متنوعة</b><small>مطاعم في منصة واحدة</small></div></div>
+    <section class="benefits-wrap wrap" aria-label="مميزات لمّة">
+      <div class="benefits">
+        <div class="benefit"><span class="benefit-icon red">⌕</span><div><b>اكتشاف أسهل</b><small>ابحث حسب الولاية أو التصنيف</small></div></div>
+        <div class="benefit"><span class="benefit-icon amber">▤</span><div><b>تفاصيل واضحة</b><small>وجبات وصور وتقييمات</small></div></div>
+        <div class="benefit"><span class="benefit-icon green">♡</span><div><b>خيارات متنوعة</b><small>مطاعم وكافيهات في منصة واحدة</small></div></div>
+        <div class="benefit"><span class="benefit-icon pink">⌖</span><div><b>18 ولاية</b><small>من الخرطوم لبورتسودان ونيالا</small></div></div>
+      </div>
     </section>
 
     <section class="section wrap" id="categories">
       <div class="section-head">
-        <div><span class="kicker">على حسب مزاجك</span><h2>تفتش عن شنو اليوم؟</h2><p>اختار التصنيف وابدأ اكتشاف الخيارات</p></div>
-        <a class="subtle-link" href="#restaurants">كل التصنيفات <span>←</span></a>
+        <div>
+          <span class="kicker">على حسب مزاجك</span>
+          <h2>شنو بتشتهي؟ اختار تصنيفك</h2>
+          <p>اختار التصنيف وابدأ اكتشاف الخيارات القريبة منك.</p>
+        </div>
+        <a class="subtle-link" href="#restaurants">كل الأماكن <span>←</span></a>
       </div>
       <div class="category-grid" id="categoryGrid">
-        <button class="category" data-category="وجبات" aria-pressed="false"><span class="category-emoji">🍗</span><b>وجبات</b><small>أطباق متنوعة</small></button>
-        <button class="category" data-category="بيتزا" aria-pressed="false"><span class="category-emoji">🍕</span><b>بيتزا</b><small>طازجة ولذيذة</small></button>
-        <button class="category" data-category="برجر" aria-pressed="false"><span class="category-emoji">🍔</span><b>برجر</b><small>لكل الأذواق</small></button>
-        <button class="category" data-category="مشروبات" aria-pressed="false"><span class="category-emoji">🥤</span><b>مشروبات</b><small>باردة وساخنة</small></button>
-        <button class="category" data-category="حلويات" aria-pressed="false"><span class="category-emoji">🍰</span><b>حلويات</b><small>حاجة حلوة</small></button>
-        <button class="category" data-category="مخبوزات" aria-pressed="false"><span class="category-emoji">🥐</span><b>مخبوزات</b><small>طازجة يومياً</small></button>
+        <button class="category" data-category="وجبات" aria-pressed="false"><span class="category-emoji tone-1">🍗</span><b>وجبات</b><small>أطباق متنوعة</small></button>
+        <button class="category" data-category="بيتزا" aria-pressed="false"><span class="category-emoji tone-2">🍕</span><b>بيتزا</b><small>طازجة ولذيذة</small></button>
+        <button class="category" data-category="برجر" aria-pressed="false"><span class="category-emoji tone-3">🍔</span><b>برجر</b><small>لكل الأذواق</small></button>
+        <button class="category" data-category="مشروبات" aria-pressed="false"><span class="category-emoji tone-4">🥤</span><b>مشروبات</b><small>باردة وساخنة</small></button>
+        <button class="category" data-category="حلويات" aria-pressed="false"><span class="category-emoji tone-5">🍰</span><b>حلويات</b><small>حاجة حلوة</small></button>
+        <button class="category" data-category="مخبوزات" aria-pressed="false"><span class="category-emoji tone-6">🥐</span><b>مخبوزات</b><small>طازجة يومياً</small></button>
       </div>
     </section>
 
     <section class="restaurants" id="restaurants">
       <div class="wrap">
         <div class="section-head restaurant-head">
-          <div><span class="kicker">اختيارات من حولك</span><h2>اكتشف المطاعم</h2><p id="restaurantSubtitle">مطاعم من مختلف ولايات السودان — اختر ولايتك أو تصنيفك</p></div>
+          <div>
+            <span class="kicker">اختيارات من حولك</span>
+            <h2>اكتشف المطاعم</h2>
+            <p id="restaurantSubtitle">مطاعم من مختلف ولايات السودان — اختر ولايتك أو تصنيفك</p>
+          </div>
           <div class="restaurant-tools">
             <div class="availability"><span></span> المطاعم المعتمدة</div>
             <button type="button" class="reset-filters" id="resetFilters" hidden>عرض كل المطاعم</button>
@@ -121,34 +144,68 @@
       </div>
     </section>
 
-    <section class="how wrap" id="how">
-      <div class="how-intro">
-        <span class="kicker">خطوات بسيطة</span>
-        <h2>من البحث<br>لحدي الطلب</h2>
-        <p>خلينا نسهّل عليك الوصول للمطعم المناسب.</p>
-        <a href="#restaurants" class="text-action">ابدأ من هنا <span>←</span></a>
-      </div>
-      <div class="steps">
-        <article class="step"><span class="step-no">01</span><div><h3>حدد موقعك</h3><p>اختار الولاية عشان تشوف المطاعم المتاحة فيها.</p></div><span class="step-icon">⌖</span></article>
-        <article class="step"><span class="step-no">02</span><div><h3>قارن واختار</h3><p>شوف قوائم الطعام والصور والأسعار.</p></div><span class="step-icon">▤</span></article>
-        <article class="step"><span class="step-no">03</span><div><h3>تواصل واطلب</h3><p>أرسل طلبك للمطعم بالطريقة المتاحة.</p></div><span class="step-icon">↗</span></article>
+    <section class="how-section wrap" id="how">
+      <div class="how">
+        <div class="how-grid-lines"></div>
+        <div class="how-intro">
+          <span class="kicker dark">خطوات بسيطة</span>
+          <h2>من البحث<br>لحدي الطلب</h2>
+          <p>خلينا نسهّل عليك الوصول للمطعم المناسب في ثلاث خطوات بس.</p>
+          <a href="#restaurants" class="text-action">ابدأ من هنا <span>←</span></a>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-no">01</span>
+            <div><h3>حدد موقعك</h3><p>اختار الولاية عشان تشوف المطاعم والكافيهات المتاحة فيها.</p></div>
+            <span class="step-icon">⌖</span>
+          </article>
+          <article class="step">
+            <span class="step-no">02</span>
+            <div><h3>قارن واختار</h3><p>شوف قوائم الطعام والصور والأسعار والتقييمات قبل ما تقرر.</p></div>
+            <span class="step-icon">▤</span>
+          </article>
+          <article class="step">
+            <span class="step-no">03</span>
+            <div><h3>تواصل واطلب</h3><p>أرسل طلبك للمطعم بالطريقة المتاحة وتابع طلبك لحدي ما يوصل.</p></div>
+            <span class="step-icon">↗</span>
+          </article>
+        </div>
       </div>
     </section>
 
     <section class="join wrap" id="join">
+      <div class="join-grid-lines"></div>
       <div class="join-pattern">ل</div>
-      <div class="join-copy"><span class="kicker">لأصحاب المطاعم</span><h2>خلّي مطعمك يكون جزء من لمّة</h2><p>قدّم طلب انضمام مطعمك، وبعد المراجعة والموافقة تظهر صفحتك للزبائن.</p></div>
-      <a class="join-action" href="mailto:hello@lamma.example">اعرف المزيد <span>↖</span></a>
+      <div class="join-copy">
+        <span class="kicker gold">لأصحاب المطاعم والكافيهات</span>
+        <h2>خلّي مطعمك يكون جزء من لمّة</h2>
+        <p>قدّم طلب انضمام مطعمك، وبعد المراجعة والموافقة تظهر صفحتك للزبائن مع القائمة والأسعار والطلبات.</p>
+      </div>
+      <a class="join-action" href="mailto:hello@lamma.sd">اعرف المزيد <span>↖</span></a>
     </section>
   </main>
 
   <footer class="footer">
+    <div class="footer-grid-lines"></div>
     <div class="wrap footer-main">
-      <a class="brand footer-brand" href="#"><span class="brand-symbol">ل</span><span class="brand-word">لمّة<small>LAMMA</small></span></a>
-      <p>منصة واحدة تجمع المطاعم والناس<br>في مختلف أنحاء السودان.</p>
-      <nav class="footer-nav"><a href="#">الرئيسية</a><a href="#categories">التصنيفات</a><a href="#restaurants">المطاعم</a><a href="#how">كيف تعمل لمّة؟</a></nav>
+      <div class="footer-brand-col">
+        <a class="brand footer-brand" href="#">
+          <span class="brand-symbol">ل<i></i></span>
+          <span class="brand-word">لمّة<small>LAMMA</small></span>
+        </a>
+        <p>منصة سودانية تجمع المطاعم والكافيهات في ولايات السودان الثمانية عشر: اكتشف، قارن، وشارك تجربتك مع الناس.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="#">الرئيسية</a>
+        <a href="#categories">التصنيفات</a>
+        <a href="#restaurants">المطاعم</a>
+        <a href="#how">كيف تعمل لمّة؟</a>
+      </nav>
     </div>
-    <div class="wrap footer-bottom"><span>© 2026 لمّة LAMMA</span><span>جميع الحقوق محفوظة</span></div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 لمّة LAMMA — كل الحقوق محفوظة.</span>
+      <span>أسعار القوائم بالجنيه السوداني · بيانات تجريبية للعرض</span>
+    </div>
   </footer>
   <script src="data.js"></script>
   <script src="script.js"></script>

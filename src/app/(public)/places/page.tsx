@@ -112,51 +112,69 @@ export default async function PlacesPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <section className="border-b border-line bg-paper hero-pattern">
-        <div className="wrap py-9 md:py-12">
-          <nav aria-label="مسار التنقل" className="mb-3 text-xs font-bold text-muted">
-            <Link href="/" className="hover:text-brand">الرئيسية</Link>
-            <span className="mx-1.5">/</span>
-            <span className="text-brand">الأماكن</span>
+      <section className="relative overflow-hidden bg-ink text-white">
+        <div className="hero-mesh absolute inset-0" />
+        <div className="hero-grid-lines absolute inset-0" />
+        <div className="pointer-events-none absolute -top-20 end-1/4 h-72 w-72 rounded-full bg-gold/15 blur-[100px]" />
+        <div className="wrap relative py-10 md:py-14">
+          <nav aria-label="مسار التنقل" className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-bold text-white/60 backdrop-blur">
+            <Link href="/" className="transition hover:text-gold">الرئيسية</Link>
+            <span className="text-white/25">/</span>
+            <span className="text-gold">الأماكن</span>
           </nav>
-          <h1 className="font-heading text-3xl font-extrabold text-ink md:text-4xl">{heading}</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-7 text-muted">
-            {selectedCategory?.description ||
-              "قارن بين المطاعم والكافيهات حسب الولاية، التصنيف، التقييم، مستوى الأسعار والمزايا — واطلب مباشرة من القائمة."}
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-3xl">
+              <h1 className="font-heading text-[30px] font-extrabold leading-[1.3] tracking-tight text-white md:text-5xl">{heading}</h1>
+              <p className="mt-4 max-w-2xl text-sm leading-8 text-white/65 md:text-[15px]">
+                {selectedCategory?.description ||
+                  "قارن بين المطاعم والكافيهات حسب الولاية، التصنيف، التقييم، مستوى الأسعار والمزايا — واطلب مباشرة من القائمة."}
+              </p>
+            </div>
+            <div className="hidden items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-xs font-bold text-white/70 backdrop-blur-xl lg:flex">
+              <span className="pulse-dot" /> قوائم وأسعار محدّثة
+            </div>
+          </div>
 
-          <form action="/places" method="get" className="mt-6 flex max-w-2xl gap-2" role="search">
+          <form
+            action="/places"
+            method="get"
+            className="mt-8 flex max-w-2xl gap-2 rounded-[24px] border border-white/70 bg-white p-2 shadow-[0_30px_70px_-28px_rgba(0,0,0,0.7)]"
+            role="search"
+          >
             {current.kind ? <input type="hidden" name="kind" value={current.kind} /> : null}
             {current.state ? <input type="hidden" name="state" value={current.state} /> : null}
             {current.category ? <input type="hidden" name="category" value={current.category} /> : null}
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 start-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
+              <Search className="pointer-events-none absolute top-1/2 start-4 h-4 w-4 -translate-y-1/2 text-brand" />
               <input
                 name="q"
                 defaultValue={current.q ?? ""}
-                className="field ps-10"
+                className="field h-[48px] border-transparent bg-cream/70 ps-11 focus:border-brand/30 focus:bg-cream"
                 placeholder="ابحث باسم المكان، التصنيف، المحلية أو الوجبة..."
                 aria-label="بحث"
               />
             </div>
-            <button type="submit" className="btn btn-primary px-5">ابحث</button>
+            <button type="submit" className="btn btn-primary h-[48px] px-6">ابحث</button>
           </form>
         </div>
       </section>
 
-      <section className="wrap py-8">
+      <section className="wrap py-8 md:py-10">
         <div className="grid items-start gap-6 lg:grid-cols-12">
           {/* Filters */}
           <aside className="lg:col-span-4 xl:col-span-3">
-            <details className="card p-4 lg:sticky lg:top-24" open>
+            <details className="card rounded-[28px] p-5 lg:sticky lg:top-24" open>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-extrabold text-ink">
                 <span className="inline-flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4 text-brand" /> تصفية النتائج
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                    <SlidersHorizontal className="h-4 w-4" />
+                  </span>
+                  تصفية النتائج
                 </span>
                 <span className="text-[11px] font-bold text-muted lg:hidden">فتح/إغلاق</span>
               </summary>
 
-              <form action="/places" method="get" className="mt-4 space-y-3.5">
+              <form action="/places" method="get" className="mt-5 space-y-4">
                 <input type="hidden" name="q" value={current.q ?? ""} />
                 <div>
                   <label htmlFor="f-kind" className="label">النوع</label>
@@ -264,19 +282,19 @@ export default async function PlacesPage({ searchParams }: { searchParams: Promi
           <div className="lg:col-span-8 xl:col-span-9">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm font-bold text-ink">
-                <span className="font-heading text-lg font-extrabold text-brand">{result.total}</span> مكان
+                <span className="font-heading text-2xl font-extrabold text-brand">{result.total}</span> مكان
                 {result.total > 0 ? (
                   <span className="font-medium text-muted"> · صفحة {result.page} من {result.totalPages}</span>
                 ) : null}
               </p>
-              <div className="flex flex-wrap gap-1.5">
-                <Link href={buildHref(current, { kind: undefined, category: undefined, page: undefined })} className={`chip ${!kindValue && !selectedCategory ? "border-brand bg-brand-soft text-brand" : "bg-white hover:border-brand"}`}>
+              <div className="flex flex-wrap gap-1.5 rounded-full border border-line/80 bg-paper p-1 shadow-[0_10px_28px_-22px_rgba(40,22,14,0.4)]">
+                <Link href={buildHref(current, { kind: undefined, category: undefined, page: undefined })} className={`rounded-full px-3.5 py-1.5 text-[11px] font-extrabold transition ${!kindValue && !selectedCategory ? "bg-ink text-white shadow" : "text-muted hover:bg-brand-soft hover:text-brand"}`}>
                   الكل
                 </Link>
-                <Link href={buildHref(current, { kind: "restaurant", category: undefined, page: undefined })} className={`chip ${kindValue === "restaurant" && !selectedCategory ? "border-brand bg-brand-soft text-brand" : "bg-white hover:border-brand"}`}>
+                <Link href={buildHref(current, { kind: "restaurant", category: undefined, page: undefined })} className={`rounded-full px-3.5 py-1.5 text-[11px] font-extrabold transition ${kindValue === "restaurant" && !selectedCategory ? "bg-ink text-white shadow" : "text-muted hover:bg-brand-soft hover:text-brand"}`}>
                   🍽️ مطاعم
                 </Link>
-                <Link href={buildHref(current, { kind: "cafe", category: undefined, page: undefined })} className={`chip ${kindValue === "cafe" && !selectedCategory ? "border-brand bg-brand-soft text-brand" : "bg-white hover:border-brand"}`}>
+                <Link href={buildHref(current, { kind: "cafe", category: undefined, page: undefined })} className={`rounded-full px-3.5 py-1.5 text-[11px] font-extrabold transition ${kindValue === "cafe" && !selectedCategory ? "bg-ink text-white shadow" : "text-muted hover:bg-brand-soft hover:text-brand"}`}>
                   ☕ كافيهات
                 </Link>
               </div>

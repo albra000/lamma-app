@@ -1,5 +1,5 @@
 /* LAMMA service worker — lightweight offline shell + static asset cache. */
-const CACHE = "lamma-v2";
+const CACHE = "lamma-v3";
 const PRECACHE = ["/", "/offline.html", "/icons/icon-192.png", "/icons/icon-512.png", "/images/hero.jpg"];
 
 self.addEventListener("install", (event) => {
